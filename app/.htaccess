@@ -1,0 +1,2 @@
+# Bloqueia acesso direto via web (Apache 2.4)
+Require all denied

@@ -1,0 +1,6 @@
+config/local.php
+storage/photos/*
+storage/logs/*
+storage/sessions/*
+!storage/*/.gitkeep
+!storage/*/.htaccess

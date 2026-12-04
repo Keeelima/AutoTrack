@@ -1,0 +1,7 @@
+# Raiz do projeto em htdocs/Sites/TrackCar: encaminha tudo para public/.
+# (Se você usar VirtualHost apontando para public/, este arquivo nem é lido.)
+Options -Indexes
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>

@@ -1,0 +1,20 @@
+Options -Indexes -MultiViews
+DirectoryIndex index.php
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # Arquivos reais (css, js) são servidos direto; todo o resto vai ao ponto de entrada.
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^ index.php [L]
+  # Repassa o cabeçalho Authorization (não usado, mas evita surpresas)
+  RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+</IfModule>
+
+# Nunca servir arquivos ocultos ou de configuração
+<FilesMatch "^\.">
+  Require all denied
+</FilesMatch>
+<FilesMatch "\.(sql|log|ini|md|php~|bak)$">
+  Require all denied
+</FilesMatch>
